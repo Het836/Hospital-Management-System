@@ -1,0 +1,29 @@
+spring:
+  security:
+    oauth2:
+      client:
+        provider:
+          twitter:
+            authorization-uri: https://twitter.com/i/oauth2/authorize
+            token-uri: https://api.twitter.com/2/oauth2/token
+            user-info-uri: https://api.twitter.com/2/users/me
+            user-name-attribute: id
+
+        registration:
+          google:
+            client-id: ${GOOGLE_CLIENT_ID:dummy-id}
+            client-secret: ${GOOGLE_CLIENT_SECRET:dummy-secret}
+          github:
+            client-id: Ov23liBxc851NoZ8IV7y
+            client-secret: b02c205e6c8ce985234bf9b173e09875dda5d9fd
+          twitter:
+            client-id: asdlfjasldf
+            client-secret: asldfjalsdfj
+            redirect-uri: "{baseUrl}/login/oauth2/code/twitter"
+            authorization-grant-type: authorization_code
+            scope:
+              - tweet.read
+              - users.read
+              - offline.access
+            client-name: Twitter
+            provider: twitter
